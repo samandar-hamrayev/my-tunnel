@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- build: produce a wheel and install it into an isolated virtualenv ----
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_CACHE_DIR=1
 WORKDIR /src
 RUN python -m venv /opt/venv
@@ -10,7 +10,7 @@ COPY src ./src
 RUN /opt/venv/bin/pip install .
 
 # ---- runtime: slim image, non-root user, no build tooling ----
-FROM python:3.12-slim
+FROM python:3.15-slim
 ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
